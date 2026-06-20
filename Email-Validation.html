@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIUI Student Portal</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #006643; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #006643; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .result-box { margin-top: 20px; padding: 15px; background: #eef7f4; border-left: 5px solid #006643; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Details</h2>
+    <form id="studentForm">
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" id="name" placeholder="Abdullah Kashif" required>
+        </div>
+        <div class="form-group">
+            <label>IIUI Email:</label>
+            <input type="email" id="email" placeholder="e.g., bscsf23m5008@student.iiu.edu.pk" required>
+        </div>
+        <button type="button" onclick="extractInfo()">Submit</button>
+    </form>
+
+    <div id="resultBox" class="result-box">
+        <p><b>Reg#:</b> <span id="resReg"></span></p>
+        <p><b>Name:</b> <span id="resName"></span></p>
+        <p><b>Degree:</b> <span id="resDegree"></span></p>
+        <p><b>Batch:</b> <span id="resBatch"></span></p>
+    </div>
+</div>
+
+<script>
+function extractInfo() {
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const name = document.getElementById('name').value.trim();
+
+    if (!email.endsWith('@student.iiu.edu.pk')) {
+        alert("Sirf @student.iiu.edu.pk allowed hai!");
+        return;
+    }
+
+    // Reg# extraction: Email ke prefix mein se sirf numbers nikalna
+    const prefix = email.split('@')[0];
+    const regNumber = prefix.replace(/\D/g, ''); // Sirf digits bachenge (e.g., 5008)
+    const finalReg = regNumber.length > 4 ? regNumber.slice(-4) : regNumber; // Last 4 digits
+
+    document.getElementById('resReg').textContent = finalReg;
+    document.getElementById('resName').textContent = name;
+    document.getElementById('resDegree').textContent = "BSCS";
+    document.getElementById('resBatch').textContent = "Fall 2023 (F23)";
+    
+    document.getElementById('resultBox').style.display = "block";
+}
+</script>
+
+</body>
+</html>
